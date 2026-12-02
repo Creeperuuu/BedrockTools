@@ -144,16 +144,10 @@ private:
 // Draw pipeline ------------------------------------------------------------------
 
 // Buffers the commands for this frame; the PC renderer consumes and clears them
-// from inside the UI flush hook.
+// from inside the UI flush hook. (std::vector spans convert implicitly.)
 void submitDrawCommands(std::string_view moduleId, std::span<const DrawCommand> commands);
-inline void submitDrawCommands(std::string_view moduleId, const std::vector<DrawCommand>& commands) {
-    submitDrawCommands(moduleId, std::span<const DrawCommand>{commands.data(), commands.size()});
-}
 
 void submitHudEditorElements(std::string_view moduleId, std::span<const HudEditorElement> elements);
-inline void submitHudEditorElements(std::string_view moduleId, const std::vector<HudEditorElement>& elements) {
-    submitHudEditorElements(moduleId, std::span<const HudEditorElement>{elements.data(), elements.size()});
-}
 
 HudSurfaceSize getHudSurfaceSize();
 
