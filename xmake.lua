@@ -112,7 +112,8 @@ target("BedrockTools")
         remove_files(
             "src/modules/visual/motionblur.cpp",
             "src/modules/visual/fpsunlocker.cpp",
-            "src/modules/visual/fullbright.cpp"
+            "src/modules/visual/fullbright.cpp",
+            "src/modules/visual/coloredlights/ColoredLightsFeature.cpp"
         )
         add_includedirs("src/platform/pc/shim", {interface = false})
         add_syslinks("user32", "gdi32", "d3d11", "dxgi", "d3dcompiler", "winhttp", "ole32")
