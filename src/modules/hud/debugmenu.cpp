@@ -15,7 +15,7 @@
 #include <chrono>
 #ifndef _WIN32
 #include <sys/system_properties.h>
-
+#include <sys/sysinfo.h>
 #endif
 
 #include <string>
