@@ -19,6 +19,10 @@ public:
     void captureWorld(void* renderer);
     void beforeClear(unsigned int mask);
 
+    // Live settings (read by the PC D3D11 present hook).
+    float intensity() const { return m_intensity.load(std::memory_order_relaxed); }
+    float opacity() const { return m_opacity.load(std::memory_order_relaxed); }
+
 private:
     struct State;
     std::unique_ptr<State> m_state;

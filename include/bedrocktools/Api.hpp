@@ -5,7 +5,17 @@
 #include <bedrocktools/memory/Signatures.hpp>
 #include <cstddef>
 #include <cstdint>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#else
 #include <dlfcn.h>
+#endif
 
 namespace bedrocktools::sdk { class ClientInstance; }
 
@@ -34,12 +44,21 @@ inline std::uintptr_t resolve(memory::SignatureId id, const ApiV1* runtime) {
 using GetApiFunction = const ApiV1*(*)(std::uint32_t version);
 
 inline const ApiV1* find(std::uint32_t version = AbiVersion) {
+#ifdef _WIN32
+    HMODULE handle = GetModuleHandleA("BedrockTools.dll");
+    if (!handle) return nullptr;
+    auto getter = reinterpret_cast<GetApiFunction>(reinterpret_cast<void*>(
+        GetProcAddress(handle, "BedrockTools_GetApi")));
+    const ApiV1* result = getter ? getter(version) : nullptr;
+    return compatible(result) ? result : nullptr;
+#else
     void* handle = dlopen("libBedrockTools.so", RTLD_NOW | RTLD_NOLOAD);
     if (!handle) return nullptr;
     auto getter = reinterpret_cast<GetApiFunction>(dlsym(handle, "BedrockTools_GetApi"));
     const ApiV1* result = getter ? getter(version) : nullptr;
     dlclose(handle);
     return compatible(result) ? result : nullptr;
+#endif
 }
 
 }

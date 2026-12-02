@@ -12,8 +12,10 @@
 #include <vector>
 #include <string>
 #include <cctype>
+#ifndef _WIN32
 #include <sys/stat.h>
-#include <sys/types.h>
+#endif
+
 #include <errno.h>
 
 

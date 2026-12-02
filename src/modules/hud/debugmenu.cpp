@@ -13,11 +13,17 @@
 #include <list>
 #include <cstring>
 #include <chrono>
+#ifndef _WIN32
 #include <sys/system_properties.h>
-#include <sys/sysinfo.h>
+
+#endif
+
 #include <string>
 #include <random>
+
+#ifndef _WIN32
 #include <EGL/egl.h>
+#endif
 #include <atomic>
 #include "core/Runtime.hpp"
 #include <fstream>
